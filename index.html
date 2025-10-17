@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors - Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-container">
+        <h1>Rock Paper Scissors</h1>
+        <p class="rules-text">First to 5 points wins!</p>
+        
+        <div class="scoreboard">
+            <div class="score-card">
+                <h2>Player</h2>
+                <p id="player-score">0</p>
+            </div>
+            <div class="score-card">
+                <h2>Computer</h2>
+                <p id="computer-score">0</p>
+            </div>
+        </div>
+
+        <p class="info-text">Choose your weapon!</p>
+
+        <div class="choices">
+            <button class="choice-btn" data-choice="rock">✊</button>
+            <button class="choice-btn" data-choice="paper">✋</button>
+            <button class="choice-btn" data-choice="scissors">✌️</button>
+        </div>
+
+        <div class="results">
+            <div class="result-display">
+                <p>Player chose:</p>
+                <span class="choice-emoji" id="player-choice">...</span>
+            </div>
+            <div class="result-display">
+                <p>Computer chose:</p>
+                <span class="choice-emoji" id="computer-choice">...</span>
+            </div>
+        </div>
+
+        <h2 id="result-text">Let's play!</h2>
+
+        <button id="reset-btn">Reset Game</button>
+    </main>
+
+    <!-- Game Over Modal -->
+    <div class="modal-overlay hidden" id="game-over-modal">
+        <div class="modal-content">
+            <h2 id="modal-title">You Won!</h2>
+            <p id="modal-text">Congratulations, you are the champion!</p>
+            <button id="play-again-btn">Play Again</button>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
+

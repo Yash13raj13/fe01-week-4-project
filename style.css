@@ -1,0 +1,229 @@
+/* General Body Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: #333;
+    /* Flexbox centers the game perfectly on the page */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* Main Game Container */
+.game-container {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 2rem 3rem;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    width: 90%;
+    max-width: 550px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+h1 {
+    color: #4a4a4a;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.rules-text {
+    font-weight: 600;
+    color: #555;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+/* Scoreboard Styling */
+.scoreboard {
+    display: flex;
+    justify-content: space-around;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.score-card {
+    background-color: #f7f7f7;
+    padding: 1rem;
+    border-radius: 10px;
+    width: 120px;
+    border: 1px solid #e1e1e1;
+}
+
+.score-card h2 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1rem;
+    color: #555;
+    font-weight: 600;
+}
+
+.score-card p {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #007bff;
+}
+
+.info-text {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: #666;
+}
+
+/* Player Choice Buttons */
+.choices {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.choice-btn {
+    font-size: 3.5rem;
+    background-color: #fff;
+    border: 3px solid #ddd;
+    border-radius: 50%;
+    width: 110px;
+    height: 110px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.choice-btn:hover {
+    background-color: #e9ecef;
+    transform: translateY(-8px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.choice-btn.selected {
+    border-color: #007bff;
+    box-shadow: 0 0 15px rgba(0, 123, 255, 0.5);
+}
+
+/* Results Display */
+.results {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+.result-display {
+    width: 45%;
+}
+
+.result-display p {
+    margin: 0;
+    font-weight: 600;
+}
+
+.choice-emoji {
+    font-size: 3rem;
+    display: block;
+    margin-top: 0.5rem;
+    animation-duration: 0.5s;
+    animation-fill-mode: both;
+}
+
+@keyframes pop-in {
+    0% { transform: scale(0.5); opacity: 0; }
+    80% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+.pop-in-animation {
+    animation-name: pop-in;
+}
+
+/* Result Text Styling */
+#result-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    min-height: 2.5rem;
+    margin-bottom: 1.5rem;
+    transition: color 0.3s ease;
+}
+
+.result-win { color: #28a745; }
+.result-lose { color: #dc3545; }
+.result-tie { color: #6c757d; }
+
+/* Reset Button */
+#reset-btn {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#reset-btn:hover {
+    background-color: #5a6268;
+}
+
+/* Game Over Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 2rem 3rem;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay:not(.hidden) .modal-content {
+    transform: scale(1);
+}
+
+.modal-content h2 {
+    font-size: 2.5rem;
+    margin-top: 0;
+}
+
+#play-again-btn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: background-color 0.2s;
+}
+
+#play-again-btn:hover {
+    background-color: #0056b3;
+}
+
